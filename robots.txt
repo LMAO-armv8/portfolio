@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+
+Sitemap: https://chaitanya-yeranagula.vercel.app/sitemap.xml
