@@ -1,6 +1,6 @@
-// Vercel serverless function: POST /api/contact
+// Serverless function: POST /api/contact
 // Sends the postcard to your inbox with Resend.
-// Set these environment variables in Vercel (Project > Settings > Environment Variables):
+// Set these environment variables on your host (never in the page):
 //   RESEND_API_KEY   your Resend API key (keep it secret, never put it in the page)
 //   CONTACT_TO       chey.gig.dev@gmail.com
 //   CONTACT_FROM     Portfolio <postcard@your-verified-domain.com>
