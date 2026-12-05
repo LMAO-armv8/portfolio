@@ -60,9 +60,7 @@ export default async function handler(req, res) {
     `Timeline: ${t}`,
     '',
     'Message:',
-    m ? m.replace(/?
-/g, '
-') : '(No details yet)',
+    m ? m.replace(/\r?\n/g, '\r\n') : '(No details yet)',
     '',
     `Reply to this email to answer ${n}.`
   ].join('\r\n');
