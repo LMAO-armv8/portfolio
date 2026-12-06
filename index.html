@@ -50,6 +50,8 @@
  ]
 }
 </script>
+<link rel="preload" href="/img/cover.jpg" as="image" fetchpriority="high">
+<link rel="preload" href="/img/me.png" as="image" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Yellowtail&family=Oswald:wght@400;500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
@@ -74,6 +76,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .top nav button:hover{text-decoration:underline;text-underline-offset:5px}
 .stage{flex:1;position:relative;min-height:0}
 #gl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;outline:none}
+.stage>*{transition:opacity .35s ease}.stage.loading>*{opacity:0}
+.stage.loading::after{content:"Printing the issue6";position:absolute;inset:0;display:grid;place-items:center;font:600 15px Oswald,"Arial Narrow",sans-serif;letter-spacing:.12em;text-transform:uppercase;opacity:.55}
 .ctl{display:flex;align-items:center;justify-content:center;gap:12px;padding:6px 16px 14px}
 .ctl button{min-width:44px;min-height:44px;border:2px solid var(--ink);background:transparent;padding:0 20px;font:600 15px Oswald,"Arial Narrow",sans-serif;letter-spacing:.08em;text-transform:uppercase}
 .ctl button:hover:not(:disabled){background:var(--ink);color:var(--desk)}
@@ -129,7 +133,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 </head>
 <body>
 <h1 class="sr">Chaitanya Yeranagula, full-stack and mobile developer</h1>
-<main class="stage" id="stage"><canvas id="gl" tabindex="0" aria-label="Portfolio book. Use the arrow keys or the Back and Turn buttons to turn pages."></canvas><div id="flat"></div></main>
+<main class="stage loading" id="stage"><canvas id="gl" tabindex="0" aria-label="Portfolio book. Use the arrow keys or the Back and Turn buttons to turn pages."></canvas><div id="flat"></div></main>
 <div class="ctl" hidden><button id="prev" aria-label="Previous page">Back</button><span id="count" aria-live="polite">Cover</span><button id="next" aria-label="Next page">Turn</button></div>
 <p class="hint" hidden>Click a page to turn it. Links and buttons on the pages work.</p>
 <section class="sr" aria-label="Portfolio summary">
@@ -837,11 +841,17 @@ addEventListener('hashchange',()=>{const id=location.hash.slice(1);if(id in ids)
 new ResizeObserver(resize).observe(cv);resize();
 mq.addEventListener('change',()=>{if(mq.matches){pi=s===0?0:s===L?N-1:2*s-1}else{s=spreadOf(pi)}leaves.forEach(l=>{l.t=l.to=l.from=l.i<s?1:0;bendLeaf(l)});cam.tx=cam.x=camTarget();label();dirty=true});
 paintAll();
-{const L2=[...P.filter(p=>p.img).map(p=>[p,p.img,'imgEl']),...(ME.photo?[[ME,ME.photo,'photoEl']]:[]),...(ME.cover?[[ME,ME.cover,'coverEl']]:[])].map(([o,src,key])=>new Promise(r=>{const im=new Image();im.onload=()=>{o[key]=im;r()};im.onerror=()=>r();im.src=src}));const L4=P.filter(p=>p.logo).map(p=>new Promise(r=>{const im=new Image();im.onload=()=>{p.logoEl=im;r()};im.onerror=()=>r();im.src=p.logo}));L2.push(...L4);const L3=P.filter(p=>p.apps).map(p=>Promise.all(p.apps.map(src=>new Promise(r=>{const im=new Image();im.onload=()=>r(im);im.onerror=()=>r(null);im.src=src}))).then(a=>{p.appEls=a.filter(Boolean)}));if(L2.length||L3.length)Promise.all([...L2,...L3]).then(paintAll)}
+/* Keep the book hidden until the cover's fonts and images are in, so it never shows a half-drawn cover first (max 3s) */
+const loadIm=src=>new Promise(r=>{const im=new Image();im.onload=()=>r(im);im.onerror=()=>r(null);im.src=src});
+const fontsReady=document.fonts?Promise.all(['400 40px Yellowtail','400 40px "Abril Fatface"','700 40px Oswald','600 40px Oswald','400 20px "EB Garamond"','500 20px "EB Garamond"','italic 400 20px "EB Garamond"','400 20px "Courier Prime"'].map(f=>document.fonts.load(f).catch(()=>{}))):Promise.resolve();
+const coverReady=Promise.all([fontsReady,ME.photo&&loadIm(ME.photo).then(im=>{if(im)ME.photoEl=im}),ME.cover&&loadIm(ME.cover).then(im=>{if(im)ME.coverEl=im})]);
+Promise.race([coverReady,new Promise(r=>setTimeout(r,3000))]).then(()=>{paintAll();requestAnimationFrame(()=>document.getElementById('stage').classList.remove('loading'))});
+coverReady.then(paintAll);
+{const L2=[...P.filter(p=>p.img).map(p=>[p,p.img,'imgEl']),].map(([o,src,key])=>new Promise(r=>{const im=new Image();im.onload=()=>{o[key]=im;r()};im.onerror=()=>r();im.src=src}));const L4=P.filter(p=>p.logo).map(p=>new Promise(r=>{const im=new Image();im.onload=()=>{p.logoEl=im;r()};im.onerror=()=>r();im.src=p.logo}));L2.push(...L4);const L3=P.filter(p=>p.apps).map(p=>Promise.all(p.apps.map(src=>new Promise(r=>{const im=new Image();im.onload=()=>r(im);im.onerror=()=>r(null);im.src=src}))).then(a=>{p.appEls=a.filter(Boolean)}));if(L2.length||L3.length)Promise.all([...L2,...L3]).then(paintAll)}
 {const id=location.hash.slice(1),p0=id in ids?ids[id]:0;pi=p0;s=spreadOf(p0);leaves.forEach(l=>{l.t=l.to=l.from=l.i<s?1:0;bendLeaf(l)});cam.x=cam.tx=camTarget();label()}
 requestAnimationFrame(loop);
 {const hn=document.getElementById('hint1');if(mq.matches)hn.textContent='Tap the edges to turn, double-tap to zoom';let seen=false;try{seen=localStorage.getItem('kp-hint')==='1';localStorage.setItem('kp-hint','1')}catch(_){}if(seen)hn.remove();else{setTimeout(()=>hn.style.opacity='0',3200);setTimeout(()=>hn.remove(),4200)}}
-if(document.fonts){Promise.all(['400 40px Yellowtail','400 40px "Abril Fatface"','700 40px Oswald','600 40px Oswald','400 20px "EB Garamond"','500 20px "EB Garamond"','italic 400 20px "EB Garamond"','400 20px "Courier Prime"'].map(f=>document.fonts.load(f).catch(()=>{}))).then(paintAll);document.fonts.ready.then(paintAll)}
+if(document.fonts)document.fonts.ready.then(paintAll);
 let rT;addEventListener('resize',()=>{clearTimeout(rT);rT=setTimeout(()=>{const t=texSize();if(Math.abs(t-TW)>200)paintAll()},400)});
 cv.addEventListener('webglcontextlost',e=>{e.preventDefault();toast('3D view paused. Reload the page to continue.')});
 }
