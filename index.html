@@ -77,7 +77,17 @@ button{font:inherit;color:inherit;cursor:pointer}
 .top nav button:hover{text-decoration:underline;text-underline-offset:5px}
 .stage{flex:1;position:relative;min-height:0}
 /* DESK the client's desk the issue has landed on: wood, a lamp, their coffee and notes. Props stay at the edges, behind the book */
-#desk{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+#desk{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;transition:opacity .5s ease}
+/* nothing shows until the web fonts are in, so no fallback-font flash */
+body.booting #desk,body.booting #hint1{opacity:0;transition:none}
+#desk .ask{position:absolute;left:50%;top:50%;width:min(320px,72vw);padding:30px 26px 26px;transform:translate(-50%,-50%) rotate(-3deg);background:repeating-linear-gradient(180deg,transparent 0 33px,#c9dbe6 33px 34px) 0 62px/100% calc(100% - 62px) no-repeat,linear-gradient(180deg,transparent 54px,#f0a58c 54px 56px,transparent 56px),#fffdf6;box-shadow:0 18px 26px -10px rgba(30,15,5,.55),0 2px 4px rgba(30,15,5,.3);text-align:center}
+#desk .ask::before{content:"";position:absolute;left:50%;top:-12px;width:96px;height:26px;transform:translateX(-50%) rotate(2deg);background:rgba(255,246,214,.72);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+#desk .ask b{display:block;font:700 13px/1 "Courier Prime",monospace;letter-spacing:.18em;color:#8a5a3c;text-transform:uppercase}
+#desk .ask p{margin:26px 0 6px;font:400 46px/1.05 Yellowtail,cursive;color:#2b3d63}
+#desk .ask i{display:block;width:62%;height:3px;margin:0 auto;border-radius:3px;background:#ef5a1c;transform:rotate(-2deg)}
+body:not(.booting) #desk .ask{animation:askIn .55s cubic-bezier(.2,.8,.2,1) both}
+@keyframes askIn{from{opacity:0;transform:translate(-50%,-44%) rotate(-7deg) scale(.96)}to{opacity:1;transform:translate(-50%,-50%) rotate(-3deg)}}
+@media (prefers-reduced-motion:reduce){body:not(.booting) #desk .ask{animation:none}}
 #desk::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60% 55% at 50% 46%,light-dark(rgba(255,246,228,.5),rgba(255,190,110,.16)) 0,transparent 70%),radial-gradient(ellipse 85% 80% at 50% 48%,transparent 45%,light-dark(rgba(58,32,12,.38),rgba(0,0,0,.7)) 100%)}
 #desk svg{position:absolute;display:block;filter:drop-shadow(0 14px 18px rgba(30,15,5,.35)) drop-shadow(0 2px 3px rgba(30,15,5,.3))}
 #desk .pile{position:absolute;left:50%;top:50%;width:0;height:0}
@@ -97,7 +107,6 @@ button{font:inherit;color:inherit;cursor:pointer}
 @media (max-width:1000px),(max-aspect-ratio:5/4){#desk svg{display:none}}
 #gl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;outline:none}
 .stage>*{transition:opacity .35s ease}.stage.loading>*{opacity:0}
-.stage.loading::after{content:"Printing the issue6";position:absolute;inset:0;display:grid;place-items:center;font:600 15px Oswald,"Arial Narrow",sans-serif;letter-spacing:.12em;text-transform:uppercase;opacity:.55}
 .ctl{display:flex;align-items:center;justify-content:center;gap:12px;padding:6px 16px 14px}
 .ctl button{min-width:44px;min-height:44px;border:2px solid var(--ink);background:transparent;padding:0 20px;font:600 15px Oswald,"Arial Narrow",sans-serif;letter-spacing:.08em;text-transform:uppercase}
 .ctl button:hover:not(:disabled){background:var(--ink);color:var(--desk)}
@@ -151,8 +160,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
-<body>
+<body class="booting">
 <div id="desk" aria-hidden="true">
+<div class="ask"><b>Note to self</b><p>Any solution?</p><i></i></div>
 <div class="pile"><div class="st" style="--c:#ffe680;--x:-37vh;--y:-26vh;--r:-8deg"><b>Mobile</b>Android <i>and</i> iOS? Both??</div><div class="st" style="--c:#a8e3da;--x:-41vh;--y:-4vh;--r:5deg"><b>Infra</b>Domain? Hosting? SSL??</div><div class="st" style="--c:#ffc2d1;--x:-36vh;--y:18vh;--r:-4deg">Who fixes bugs <u>after</u> launch?</div><div class="st r" style="--c:#ffbf8f;--x:41vh;--y:-27vh;--r:7deg"><b>Payments</b>Razorpay or Stripe?</div><div class="st r" style="--c:#ffe680;--x:42vh;--y:-7vh;--r:-6deg">Will it handle 10k users on day 1?</div><div class="st r" style="--c:#a8e3da;--x:41vh;--y:15vh;--r:9deg">Play Store review: how long??</div><div class="st" style="--c:#fff3b0;--x:-27vh;--y:-40vh;--r:-14deg">SEO from day one!</div><div class="st m" style="--c:#ffc2d1;--x:29vh;--y:-41vh;--r:10deg">Budget vs. deadline !!</div><div class="st m" style="--c:#ffbf8f;--x:-26vh;--y:41vh;--r:6deg">Launch by Q3</div><div class="st" style="--c:#ffe680;--x:28vh;--y:42vh;--r:-8deg">Admin panel? <s>Excel</s></div><div class="st" style="--c:#fff3b0;--x:-45vh;--y:33vh;--r:11deg">Analytics + crash reports?</div><div class="st r" style="--c:#a8e3da;--x:43vh;--y:31vh;--r:-9deg"><b>Ask</b>Who owns the code?</div></div>
 <div class="nb"><h4>Go-live checklist</h4><p>&#9745; the idea</p><p>&#9745; designs (v7...)</p><p>&#9744; backend + API?</p><p>&#9744; Android + iOS builds</p><p>&#9744; domain, email, SSL</p><p>&#9744; testing ??</p><p>&#9744; who maintains it?</p><p><span class="o">call Chaitanya</span></p></div>
 <svg class="pen" viewBox="0 0 240 22"><rect x="18" y="3" width="200" height="16" rx="2" fill="#0f8b8d"/><rect x="18" y="3" width="200" height="5" fill="#3fb0b2" opacity=".6"/><rect x="200" y="2" width="22" height="18" rx="2" fill="#bfc2c4"/><rect x="222" y="3" width="16" height="16" rx="4" fill="#ef5a1c"/><path d="M18 3 L0 11 L18 19Z" fill="#e8cfa6"/><path d="M5 9 L0 11 L5 13Z" fill="#161514"/></svg>
@@ -962,8 +972,11 @@ paintAll();
 /* Keep the book hidden until the cover's fonts and images are in, so it never shows a half-drawn cover first (max 3s) */
 const loadIm=src=>new Promise(r=>{const im=new Image();im.onload=()=>r(im);im.onerror=()=>r(null);im.src=src});
 const fontsReady=document.fonts?Promise.all(['400 40px Yellowtail','400 40px "Abril Fatface"','700 40px Oswald','600 40px Oswald','400 20px "EB Garamond"','500 20px "EB Garamond"','italic 400 20px "EB Garamond"','400 20px "Courier Prime"'].map(f=>document.fonts.load(f).catch(()=>{}))):Promise.resolve();
-const coverReady=Promise.all([fontsReady,ME.photo&&loadIm(ME.photo).then(im=>{if(im)ME.photoEl=im}),ME.cover&&loadIm(ME.cover).then(im=>{if(im)ME.coverEl=im})]);
-Promise.race([coverReady,new Promise(r=>setTimeout(r,3000))]).then(()=>{paintAll();startDrop();if(!document.activeElement||document.activeElement===document.body)cv.focus({preventScroll:true});requestAnimationFrame(()=>document.getElementById('stage').classList.remove('loading'))});
+const coverImgs=Promise.all([ME.photo&&loadIm(ME.photo).then(im=>{if(im)ME.photoEl=im}),ME.cover&&loadIm(ME.cover).then(im=>{if(im)ME.coverEl=im})]);
+const coverReady=Promise.all([fontsReady,coverImgs]),sleepMs=ms=>new Promise(r=>setTimeout(r,ms));
+/* 1 fonts in (8s safety cap) -> desk and the "Any solution?" card appear; 2 about a second later the issue drops onto it */
+Promise.race([fontsReady,sleepMs(8000)]).then(()=>{document.body.classList.remove('booting');paintAll();return Promise.all([Promise.race([coverImgs,sleepMs(3000)]),sleepMs(reduce.matches?300:1100)])})
+.then(()=>{paintAll();startDrop();if(!document.activeElement||document.activeElement===document.body)cv.focus({preventScroll:true});requestAnimationFrame(()=>document.getElementById('stage').classList.remove('loading'))});
 coverReady.then(paintAll);
 {const L2=[...P.filter(p=>p.img).map(p=>[p,p.img,'imgEl']),].map(([o,src,key])=>new Promise(r=>{const im=new Image();im.onload=()=>{o[key]=im;r()};im.onerror=()=>r();im.src=src}));const L4=P.filter(p=>p.logo).map(p=>new Promise(r=>{const im=new Image();im.onload=()=>{p.logoEl=im;r()};im.onerror=()=>r();im.src=p.logo}));L2.push(...L4);const L3=P.filter(p=>p.apps).map(p=>Promise.all(p.apps.map(src=>new Promise(r=>{const im=new Image();im.onload=()=>r(im);im.onerror=()=>r(null);im.src=src}))).then(a=>{p.appEls=a.filter(Boolean)}));if(L2.length||L3.length)Promise.all([...L2,...L3]).then(paintAll)}
 {const id=location.hash.slice(1),p0=id in ids?ids[id]:0;pi=p0;s=sOf(p0);openK=openT();leaves.forEach(l=>{l.t=l.to=l.from=l.i<s?1:0;bendLeaf(l)});cam.x=cam.tx=camTarget();label()}
