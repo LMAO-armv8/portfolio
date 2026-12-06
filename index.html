@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chaitanya Yeranagula, full-stack and mobile developer</title>
 <meta name="description" content="Portfolio of Chaitanya Yeranagula, full-stack and mobile developer in Hyderabad: FinMkt, HireVaani, Kattan Kampany, ESLI and YouCanDrive, as a magazine you can flip through.">
-<meta name="theme-color" content="#d8d4cb">
+<meta name="theme-color" content="#c4a27c" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#2e2118" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="author" content="Chaitanya Yeranagula">
 <meta name="robots" content="index, follow, max-image-preview:large">
@@ -62,11 +63,11 @@
    COLOUR warm white paper, ink #161514, one signal orange #ef5a1c for all lettering, a teal tab as the only other colour
    TYPE Yellowtail hand-lettered script + Abril Fatface masthead + Oswald condensed headlines + EB Garamond body + Courier Prime credits
    LAYOUT header strip, 3D stage fills the middle, controls under it; phones read one page at a time */
-:root{color-scheme:light dark;--desk:light-dark(#d8d4cb,#141312);--ink:light-dark(#161514,#ece8df);--line:light-dark(rgba(0,0,0,.2),rgba(255,255,255,.15));--pink:#e2231a}
+:root{color-scheme:light dark;--desk:light-dark(#c4a27c,#2e2118);--wood:light-dark(#c4a27c,#2e2118);--ink:light-dark(#161514,#ece8df);--line:light-dark(rgba(0,0,0,.2),rgba(255,255,255,.15));--pink:#e2231a}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:radial-gradient(ellipse at 50% 55%,light-dark(#ece9e2,#26241f) 0,var(--desk) 72%);background-color:var(--desk);color:var(--ink);font:16px/1.5 "Courier Prime","Courier New",monospace;display:flex;flex-direction:column;overflow:hidden}
+body{margin:0;background:repeating-linear-gradient(180deg,transparent 0 178px,rgba(40,22,8,.22) 178px 180px,rgba(255,240,215,.06) 180px 181px),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='900'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25' filterUnits='userSpaceOnUse'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.0016 0.045' numOctaves='3' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.2 0 0 0 0 0.11 0 0 0 0 0.04 0.7 0 0 0 -0.26'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"),var(--wood);background-attachment:fixed;color:var(--ink);font:16px/1.5 "Courier Prime","Courier New",monospace;display:flex;flex-direction:column;overflow:hidden}
 button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:2px solid var(--pink);outline-offset:3px}
 .top{display:flex;flex-wrap:wrap;align-items:center;gap:4px 22px;padding:8px max(4vw,16px);border-bottom:1px solid var(--line)}
@@ -75,6 +76,25 @@ button{font:inherit;color:inherit;cursor:pointer}
 .top nav button{background:none;border:0;min-height:44px;padding:0 10px;font:600 15px Oswald,"Arial Narrow",sans-serif;letter-spacing:.08em;text-transform:uppercase}
 .top nav button:hover{text-decoration:underline;text-underline-offset:5px}
 .stage{flex:1;position:relative;min-height:0}
+/* DESK the client's desk the issue has landed on: wood, a lamp, their coffee and notes. Props stay at the edges, behind the book */
+#desk{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+#desk::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60% 55% at 50% 46%,light-dark(rgba(255,246,228,.5),rgba(255,190,110,.16)) 0,transparent 70%),radial-gradient(ellipse 85% 80% at 50% 48%,transparent 45%,light-dark(rgba(58,32,12,.38),rgba(0,0,0,.7)) 100%)}
+#desk svg{position:absolute;display:block;filter:drop-shadow(0 14px 18px rgba(30,15,5,.35)) drop-shadow(0 2px 3px rgba(30,15,5,.3))}
+#desk .pile{position:absolute;left:50%;top:50%;width:0;height:0}
+#desk .st{position:absolute;width:19vh;min-height:17vh;margin:-8.5vh 0 0 -9.5vh;padding:2.2vh 1.6vh 1.6vh;font:400 2.5vh/1.15 Yellowtail,cursive;color:#2b3d63;background:linear-gradient(180deg,rgba(0,0,0,.06) 0 2.4vh,transparent 2.4vh),var(--c);box-shadow:0 1.2vh 1.8vh -0.6vh rgba(30,15,5,.45),0 1px 2px rgba(30,15,5,.25);transform:translate(var(--x),var(--y)) rotate(var(--r))}
+#desk .st b{display:block;font:600 1.5vh/1.2 "Courier Prime",monospace;letter-spacing:.08em;text-transform:uppercase;color:#161514;opacity:.7;margin-bottom:.6vh}
+#desk .st s{text-decoration-thickness:2px;opacity:.6}
+#desk .st.r{text-align:right;padding-left:5vh}
+#desk .st.m{font:700 2.4vh/1.15 Oswald,sans-serif;text-transform:uppercase;color:#161514}
+#desk .nb{position:absolute;left:-1vw;bottom:2vh;width:clamp(230px,20vw,330px);padding:26px 18px 18px 40px;transform:rotate(-7deg);background:repeating-linear-gradient(180deg,transparent 0 25px,#c9dbe6 25px 26px) 0 60px/100% 100% no-repeat,linear-gradient(90deg,transparent 30px,#f0b3a0 30px 31px,transparent 31px),#fbf6ea;box-shadow:0 14px 22px -6px rgba(30,15,5,.5),0 2px 3px rgba(30,15,5,.3);font:400 19px/26px Yellowtail,cursive;color:#2b3d63}
+#desk .nb::before{content:"";position:absolute;left:8px;top:14px;bottom:14px;width:14px;background:radial-gradient(circle at 50% 50%,#5a5650 0 4px,transparent 4.5px) 0 0/14px 22px repeat-y}
+#desk .nb h4{margin:0 0 10px;font:700 15px/22px Oswald,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#161514}
+#desk .nb p{margin:0}#desk .nb .o{color:#ef5a1c;display:inline-block;border:2.5px solid #ef5a1c;border-radius:50%;padding:0 10px;transform:rotate(-3deg);margin-top:4px}
+@media (max-width:1000px),(max-aspect-ratio:5/4){#desk .pile,#desk .nb{display:none}}
+#desk .pen{left:16vw;bottom:4vh;width:clamp(150px,13vw,230px);transform:rotate(-32deg)}
+#desk .mug{right:-3.5vw;top:34vh;width:clamp(150px,13vw,220px)}
+#desk .ring{right:7vw;bottom:9vh;width:clamp(90px,8vw,130px);filter:none;opacity:.55}
+@media (max-width:1000px),(max-aspect-ratio:5/4){#desk svg{display:none}}
 #gl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;outline:none}
 .stage>*{transition:opacity .35s ease}.stage.loading>*{opacity:0}
 .stage.loading::after{content:"Printing the issue6";position:absolute;inset:0;display:grid;place-items:center;font:600 15px Oswald,"Arial Narrow",sans-serif;letter-spacing:.12em;text-transform:uppercase;opacity:.55}
@@ -132,6 +152,13 @@ button{font:inherit;color:inherit;cursor:pointer}
 </style>
 </head>
 <body>
+<div id="desk" aria-hidden="true">
+<div class="pile"><div class="st" style="--c:#ffe680;--x:-37vh;--y:-26vh;--r:-8deg"><b>Mobile</b>Android <i>and</i> iOS? Both??</div><div class="st" style="--c:#a8e3da;--x:-41vh;--y:-4vh;--r:5deg"><b>Infra</b>Domain? Hosting? SSL??</div><div class="st" style="--c:#ffc2d1;--x:-36vh;--y:18vh;--r:-4deg">Who fixes bugs <u>after</u> launch?</div><div class="st r" style="--c:#ffbf8f;--x:41vh;--y:-27vh;--r:7deg"><b>Payments</b>Razorpay or Stripe?</div><div class="st r" style="--c:#ffe680;--x:42vh;--y:-7vh;--r:-6deg">Will it handle 10k users on day 1?</div><div class="st r" style="--c:#a8e3da;--x:41vh;--y:15vh;--r:9deg">Play Store review: how long??</div><div class="st" style="--c:#fff3b0;--x:-27vh;--y:-40vh;--r:-14deg">SEO from day one!</div><div class="st m" style="--c:#ffc2d1;--x:29vh;--y:-41vh;--r:10deg">Budget vs. deadline !!</div><div class="st m" style="--c:#ffbf8f;--x:-26vh;--y:41vh;--r:6deg">Launch by Q3</div><div class="st" style="--c:#ffe680;--x:28vh;--y:42vh;--r:-8deg">Admin panel? <s>Excel</s></div><div class="st" style="--c:#fff3b0;--x:-45vh;--y:33vh;--r:11deg">Analytics + crash reports?</div><div class="st r" style="--c:#a8e3da;--x:43vh;--y:31vh;--r:-9deg"><b>Ask</b>Who owns the code?</div></div>
+<div class="nb"><h4>Go-live checklist</h4><p>&#9745; the idea</p><p>&#9745; designs (v7...)</p><p>&#9744; backend + API?</p><p>&#9744; Android + iOS builds</p><p>&#9744; domain, email, SSL</p><p>&#9744; testing ??</p><p>&#9744; who maintains it?</p><p><span class="o">call Chaitanya</span></p></div>
+<svg class="pen" viewBox="0 0 240 22"><rect x="18" y="3" width="200" height="16" rx="2" fill="#0f8b8d"/><rect x="18" y="3" width="200" height="5" fill="#3fb0b2" opacity=".6"/><rect x="200" y="2" width="22" height="18" rx="2" fill="#bfc2c4"/><rect x="222" y="3" width="16" height="16" rx="4" fill="#ef5a1c"/><path d="M18 3 L0 11 L18 19Z" fill="#e8cfa6"/><path d="M5 9 L0 11 L5 13Z" fill="#161514"/></svg>
+<svg class="mug" viewBox="0 0 220 180"><path d="M150 72 h34 a26 26 0 0 1 0 52 h-34" fill="none" stroke="#f3efe7" stroke-width="16" stroke-linecap="round"/><circle cx="90" cy="98" r="80" fill="#f3efe7"/><circle cx="90" cy="98" r="80" fill="none" stroke="#d9d2c6" stroke-width="2"/><circle cx="90" cy="98" r="66" fill="#3b2314"/><circle cx="90" cy="98" r="66" fill="none" stroke="#7a4a2a" stroke-width="5" opacity=".7"/><ellipse cx="72" cy="80" rx="22" ry="12" fill="#c58b5a" opacity=".35" transform="rotate(-30 72 80)"/></svg>
+<svg class="ring" viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="none" stroke="#6b3d1c" stroke-width="5" stroke-dasharray="240 18 40 16" opacity=".5"/><circle cx="62" cy="58" r="47" fill="none" stroke="#6b3d1c" stroke-width="1.5" opacity=".35"/></svg>
+</div>
 <h1 class="sr">Chaitanya Yeranagula, full-stack and mobile developer</h1>
 <main class="stage loading" id="stage"><canvas id="gl" tabindex="0" aria-label="Portfolio book. Use the arrow keys or the Back and Turn buttons to turn pages."></canvas><div id="flat"></div></main>
 <div class="ctl" hidden><button id="prev" aria-label="Previous page">Back</button><span id="count" aria-live="polite">Cover</span><button id="next" aria-label="Next page">Turn</button></div>
