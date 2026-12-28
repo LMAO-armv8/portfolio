@@ -1,4 +1,4 @@
-# Chaitanya Yeranagula portfolio
+# Chey portfolio
 
 A 3D flip-through magazine. No build step: `index.html` is the site, images are in `img/`, and `api/contact.js` sends the postcard through Resend.
 
