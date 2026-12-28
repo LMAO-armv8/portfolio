@@ -53,11 +53,12 @@
  ]
 }
 </script>
-<link rel="preload" href="/img/cover.jpg" as="image" fetchpriority="high">
-<link rel="preload" href="/img/me.png" as="image" fetchpriority="high">
+<link rel="preload" href="/img/cover.webp" as="image" type="image/webp" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Yellowtail&family=Oswald:wght@400;500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<!-- not render-blocking: the desk paints straight away, the script waits for the fonts -->
+<link id="fontcss" href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Yellowtail&family=Oswald:wght@400;500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet" media="print" onload="this.media='all';this.dataset.ok=1">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Yellowtail&family=Oswald:wght@400;500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet"></noscript>
 <style>
 /* VOICE a 1990s print magazine with a newspaper section: loud cover, sober columns, a little wit
    IDEA Chaitanya, a quarterly printed on newsprint, as a real 3D book whose pages curl as they turn
@@ -69,7 +70,7 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:repeating-linear-gradient(180deg,transparent 0 178px,rgba(40,22,8,.22) 178px 180px,rgba(255,240,215,.06) 180px 181px),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='900'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25' filterUnits='userSpaceOnUse'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.0016 0.045' numOctaves='3' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.2 0 0 0 0 0.11 0 0 0 0 0.04 0.7 0 0 0 -0.26'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"),var(--wood);background-attachment:fixed;color:var(--ink);font:16px/1.5 "Courier Prime","Courier New",monospace;display:flex;flex-direction:column;overflow:hidden}
+body{margin:0;background:repeating-linear-gradient(180deg,transparent 0 178px,rgba(40,22,8,.22) 178px 180px,rgba(255,240,215,.06) 180px 181px),url("/img/wood.webp"),var(--wood);color:var(--ink);font:16px/1.5 "Courier Prime","Courier New",monospace;display:flex;flex-direction:column;overflow:hidden}
 button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:2px solid var(--pink);outline-offset:3px}
 .top{display:flex;flex-wrap:wrap;align-items:center;gap:4px 22px;padding:8px max(4vw,16px);border-bottom:1px solid var(--line)}
@@ -102,11 +103,41 @@ body:not(.booting) #desk .ask{animation:askIn .55s cubic-bezier(.2,.8,.2,1) both
 #desk .nb::before{content:"";position:absolute;left:8px;top:14px;bottom:14px;width:14px;background:radial-gradient(circle at 50% 50%,#5a5650 0 4px,transparent 4.5px) 0 0/14px 22px repeat-y}
 #desk .nb h4{margin:0 0 10px;font:700 15px/22px Oswald,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#161514}
 #desk .nb p{margin:0}#desk .nb .o{color:#ef5a1c;display:inline-block;border:2.5px solid #ef5a1c;border-radius:50%;padding:0 10px;transform:rotate(-3deg);margin-top:4px}
-@media (max-width:1000px),(max-aspect-ratio:5/4){#desk .pile,#desk .nb{display:none}}
 #desk .pen{left:16vw;bottom:4vh;width:clamp(150px,13vw,230px);transform:rotate(-32deg)}
 #desk .mug{right:-3.5vw;top:34vh;width:clamp(150px,13vw,220px)}
 #desk .ring{right:7vw;bottom:9vh;width:clamp(90px,8vw,130px);filter:none;opacity:.55}
-@media (max-width:1000px),(max-aspect-ratio:5/4){#desk svg{display:none}}
+/* short landscape screens keep the notes but not the big props */
+@media (max-height:560px) and (min-aspect-ratio:5/4){#desk .nb,#desk svg{display:none}}
+/* PORTRAIT phones and upright tablets: the space is above and below the issue, so the notes go there.
+   --bh is half the height of the issue on screen, --u is a note unit sized from the strip that is left */
+@media (max-aspect-ratio:5/4){
+#desk>*{--bh:min(31.5vw,43.7vh);--s:calc(50vh - var(--bh));--u:clamp(3.1px,var(--s)/40,min(1vw,6.4px))}
+#desk .st{width:calc(var(--u)*29);min-height:calc(var(--u)*26);margin:calc(var(--u)*-13) 0 0 calc(var(--u)*-14.5);padding:calc(var(--u)*3.6) calc(var(--u)*2.4) calc(var(--u)*2);font-size:calc(var(--u)*4.4);background:linear-gradient(180deg,rgba(0,0,0,.06) 0 calc(var(--u)*2.8),transparent calc(var(--u)*2.8)),var(--c);transform:translate(var(--px),var(--py)) rotate(var(--r))}
+#desk .st b{font-size:calc(var(--u)*2.6);margin-bottom:calc(var(--u)*.8)}
+#desk .st.r{text-align:left;padding-left:calc(var(--u)*2.4)}
+#desk .st.m{font-size:calc(var(--u)*4)}
+#desk .st:nth-child(1){--px:-35vw;--py:calc(-1*var(--bh) - var(--s)*.22)}
+#desk .st:nth-child(2){--px:-9vw;--py:calc(-1*var(--bh) - var(--s)*.2)}
+#desk .st:nth-child(4){--px:16vw;--py:calc(-1*var(--bh) - var(--s)*.28)}
+#desk .st:nth-child(7){--px:-27vw;--py:calc(-1*var(--bh) - var(--s)*.8)}
+#desk .st:nth-child(8){--px:4vw;--py:calc(-1*var(--bh) - var(--s)*.84)}
+#desk .st:nth-child(5){--px:39vw;--py:calc(-1*var(--bh) - var(--s)*.3)}
+#desk .st:nth-child(3){--px:3vw;--py:calc(var(--bh) + var(--s)*.34)}
+#desk .st:nth-child(6){--px:37vw;--py:calc(var(--bh) + var(--s)*.3)}
+#desk .st:nth-child(9){--px:-34vw;--py:calc(var(--bh) + var(--s)*.1)}
+#desk .st:nth-child(10){--px:12vw;--py:calc(var(--bh) + var(--s)*.8)}
+#desk .st:nth-child(11){display:none}
+#desk .st:nth-child(12){--px:40vw;--py:calc(var(--bh) + var(--s)*.76)}
+#desk .nb{left:-2vw;bottom:auto;top:calc(50% + var(--bh) + var(--s)*.08);width:calc(var(--u)*39);padding:calc(var(--u)*2.4) calc(var(--u)*2) calc(var(--u)*2.4) calc(var(--u)*8);font-size:calc(var(--u)*3.4);line-height:calc(var(--u)*3.9);background:linear-gradient(90deg,transparent calc(var(--u)*6),#f0b3a0 calc(var(--u)*6) calc(var(--u)*6 + 1px),transparent calc(var(--u)*6 + 1px)),#fbf6ea}
+#desk .nb h4{margin:0;font-size:calc(var(--u)*3);line-height:calc(var(--u)*4.6)}
+#desk .nb .o{margin-top:0;border-width:1.5px}
+#desk .nb::before{left:calc(var(--u)*1)}
+#desk .mug{top:auto;bottom:calc(50% + var(--bh) + var(--s)*.5);right:calc(var(--u)*-9);width:calc(var(--u)*32)}
+#desk .pen,#desk .ring{display:none}
+#hint1{width:max-content;max-width:calc(100vw - 32px);padding:7px 14px;border-radius:18px;background:rgba(22,14,8,.82);color:#fff;opacity:1}
+}
+@media (max-aspect-ratio:5/4) and (max-width:760px){#desk>*{--bh:min(63vw,43.7vh)}
+}
 #gl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;outline:none}
 .stage>*{transition:opacity .35s ease}.stage.loading>*{opacity:0}
 .ctl{display:flex;align-items:center;justify-content:center;gap:12px;padding:6px 16px 14px}
@@ -236,30 +267,30 @@ body:not(.booting) #desk .ask{animation:askIn .55s cubic-bezier(.2,.8,.2,1) both
 <script>
 {
 /* Your details and projects. To add your photo to the cover, set ME.photo to an image path (e.g. 'img/me.jpg'). */
-const ME={name:'Chaitanya Yeranagula',mast:'CHAITANYA',title:'Full-stack and mobile developer',city:'Hyderabad',email:'chey.gig.dev@gmail.com',github:'https://github.com/LMAO-armv8',linkedin:'https://www.linkedin.com/in/yeranagula-chaitanya',photo:'img/me.png',cover:'img/cover.jpg',mailApi:'/api/contact'};
+const ME={name:'Chaitanya Yeranagula',mast:'CHAITANYA',title:'Full-stack and mobile developer',city:'Hyderabad',email:'chey.gig.dev@gmail.com',github:'https://github.com/LMAO-armv8',linkedin:'https://www.linkedin.com/in/yeranagula-chaitanya',photo:'img/me.webp',cover:'img/cover.webp',mailApi:'/api/contact'};
 const P=[
- {id:'hirevaani',logo:'img/logo_hirevaani.png',img:'img/hirevaani.jpg',apps:['img/hv_worker.jpg','img/hv_recruiter.jpg'],toc:'Voice job search in four languages.',t:'HireVaani',k:'web',kind:'Web and Android',y:2026,when:'May 2026 to present',tag:'Find work by voice',url:'hirevaani.com',link:'https://hirevaani.com',c:'#e8590c',d:'#5c1f00',l:'#fff1e6',
+ {id:'hirevaani',logo:'img/logo_hirevaani.webp',img:'img/hirevaani.webp',apps:['img/hv_worker.webp','img/hv_recruiter.webp'],toc:'Voice job search in four languages.',t:'HireVaani',k:'web',kind:'Web and Android',y:2026,when:'May 2026 to present',tag:'Find work by voice',url:'hirevaani.com',link:'https://hirevaani.com',c:'#e8590c',d:'#5c1f00',l:'#fff1e6',
   head:'Hiring by voice, in four languages',line:'A job platform for India’s blue-collar workers, taken from idea to two live Android apps.',
   body:'HireVaani lets workers search for jobs by speaking Telugu, Hindi, Tamil or English. Chaitanya took it from idea to production: a worker app and an employer app on Google Play, an admin and employer portal, and the backend behind them. Its website now lists 358+ active workers in 34 cities.',
   build:'Voice search runs speech-to-text, LLM matching and text-to-speech behind a layer that switches between Groq and OpenAI. InstaWork alerts nearby workers, and a first-accept-wins claim prevents double booking. A WhatsApp bot handles onboarding and keeps employer numbers private.',
   quote:'Workers find jobs by speaking Telugu, Hindi, Tamil or English.',
   nums:[['358+','active workers'],['34','cities served'],['482','automated tests']],
   facts:[['Role','Lead product developer'],['Built with','Flutter, FastAPI, MongoDB, React, Cloud Run']]},
- {id:'kattan',logo:'img/logo_kattan.png',img:'img/kattan.jpg',toc:'Local-currency prices in 35+ countries.',t:'Kattan Kampany',k:'web',kind:'E-commerce',y:2026,when:'March 2026 to present',tag:'Kerala snacks, shipped worldwide',url:'kattankampany.com',link:'https://kattankampany.com',c:'#2f7d32',d:'#123d14',l:'#f1f6ec',
+ {id:'kattan',logo:'img/logo_kattan.webp',img:'img/kattan.webp',toc:'Local-currency prices in 35+ countries.',t:'Kattan Kampany',k:'web',kind:'E-commerce',y:2026,when:'March 2026 to present',tag:'Kerala snacks, shipped worldwide',url:'kattankampany.com',link:'https://kattankampany.com',c:'#2f7d32',d:'#123d14',l:'#f1f6ec',
   head:'Kerala snacks, priced for 35 countries',line:'A global store where every visitor sees prices in their own currency.',
   body:'Kattan Kampany ships Kerala snacks to more than 35 countries. Chaitanya built and runs its WooCommerce store. Cloudflare works out where each visitor is, so prices show in local currency from search through checkout, including currencies with three decimal places or none.',
   build:'First-page load fell from about 10 seconds to 1.5 after he fixed how two caching layers split pages and made country-aware pages cacheable. Warehouse staff pick, pack, print and ship from a separate operations system, without admin access to the store.',
   quote:'First-page load fell from about 10 seconds to 1.5.',
   nums:[['35+','countries served'],['1.5s','first-page load, down from about 10s'],['6','custom store plugins']],
   facts:[['Role','Lead developer'],['Built with','WooCommerce, FastAPI, Next.js']]},
- {id:'esli',logo:'img/logo_esli.png',img:'img/esli.jpg',link:'https://ednia-school-compass.vercel.app/',toc:'Compare 500+ schools in one place.',t:'ESLI',k:'web',kind:'School discovery',y:2025,when:'June to August 2025',tag:'Find the right school',url:'ednia-school-compass.vercel.app',c:'#7b2cbf',d:'#2e0c4d',l:'#f3eaff',
+ {id:'esli',logo:'img/logo_esli.webp',img:'img/esli.webp',link:'https://ednia-school-compass.vercel.app/',toc:'Compare 500+ schools in one place.',t:'ESLI',k:'web',kind:'School discovery',y:2025,when:'June to August 2025',tag:'Find the right school',url:'ednia-school-compass.vercel.app',c:'#7b2cbf',d:'#2e0c4d',l:'#f3eaff',
   head:'500 schools, one place to compare them',line:'A school discovery platform for students and parents.',
   body:'ESLI gathers and structures data on more than 500 institutions across 291+ municipalities, so families can find and compare schools near them. Chaitanya built the platform as a contract project over three months in 2025.',
   build:'Location-based discovery and comparison tools sit on top of the structured data, and the whole experience works in several languages for international users.',
   quote:'Data on 500+ institutions across 291+ municipalities.',
   nums:[['500+','institutions'],['291+','municipalities'],['3','months, June to August 2025']],
   facts:[['Role','Contract developer'],['Features','Location search, school comparison, multiple languages']]},
- {id:'youcandrive',logo:'img/logo_youcandrive.png',img:'img/youcandrive.jpg',toc:'Licence study in three languages.',t:'YouCanDrive',k:'web',kind:'Driving education',y:2025,when:'June to July 2025',tag:'Pass your licence',url:'youcandrive.be',link:'https://youcandrive.be',c:'#0f8b8d',d:'#053b3c',l:'#e6f6f6',
+ {id:'youcandrive',logo:'img/logo_youcandrive.webp',img:'img/youcandrive.webp',toc:'Licence study in three languages.',t:'YouCanDrive',k:'web',kind:'Driving education',y:2025,when:'June to July 2025',tag:'Pass your licence',url:'youcandrive.be',link:'https://youcandrive.be',c:'#0f8b8d',d:'#053b3c',l:'#e6f6f6',
   head:'Studying for a licence in three languages',line:'Guides, practice exams and tutorials for learner drivers.',
   body:'YouCanDrive turns driving-licence material into guides, exams and interactive tutorials in English, Dutch and French. Chaitanya structured the content and built fast search that works across all three languages.',
   build:'Community discussions let learners help each other alongside the guides and practice exams.',
@@ -286,11 +317,14 @@ let X=null,HS=null,OV=[],HALO=null,K1='#ef5a1c',HIDE=null;
 const fnt=(s,f='b',w=400,i=false)=>`${i?'italic ':''}${w} ${s}px ${F[f]}`;
 const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
 const mix=(a,b,t)=>{const A=hex(a),B=hex(b);return `rgb(${A.map((v,i)=>Math.round(v+(B[i]-v)*t)).join(',')})`};
-function spacedW(str,s,ls){let w=0;for(const ch of str)w+=X.measureText(ch).width;return w+ls*s*Math.max(0,[...str].length-1)}
+/* letter widths are measured once per font; cleared when the web fonts arrive */
+const CWID=new Map();
+function chW(ch){const k=X.font+ch;let w=CWID.get(k);if(w===undefined)CWID.set(k,w=X.measureText(ch).width);return w}
+function spacedW(str,s,ls){let w=0;for(const ch of str)w+=chW(ch);return w+ls*s*Math.max(0,[...str].length-1)}
 function T(str,x,y,o={}){
   str=String(str);const s=o.s||24;X.font=fnt(s,o.f||'b',o.w||400,o.i);X.fillStyle=o.c||INK;X.textBaseline='alphabetic';
-  if(HALO&&!o.noHalo){X.save();X.strokeStyle=HALO;X.lineWidth=s*.16;X.lineJoin='round';if(o.ls){let w=spacedW(str,s,o.ls),cx=o.a==='center'?x-w/2:o.a==='right'?x-w:x;X.textAlign='left';for(const ch of str){X.strokeText(ch,cx,y);cx+=X.measureText(ch).width+o.ls*s}}else{X.textAlign=o.a||'left';X.strokeText(str,x,y)}X.restore();X.font=fnt(s,o.f||'b',o.w||400,o.i);X.fillStyle=o.c||INK}
-  if(o.ls){const w=spacedW(str,s,o.ls);let cx=o.a==='center'?x-w/2:o.a==='right'?x-w:x;X.textAlign='left';for(const ch of str){X.fillText(ch,cx,y);cx+=X.measureText(ch).width+o.ls*s}return w}
+  if(HALO&&!o.noHalo){X.save();X.strokeStyle=HALO;X.lineWidth=s*.16;X.lineJoin='round';if(o.ls){let w=spacedW(str,s,o.ls),cx=o.a==='center'?x-w/2:o.a==='right'?x-w:x;X.textAlign='left';for(const ch of str){X.strokeText(ch,cx,y);cx+=chW(ch)+o.ls*s}}else{X.textAlign=o.a||'left';X.strokeText(str,x,y)}X.restore();X.font=fnt(s,o.f||'b',o.w||400,o.i);X.fillStyle=o.c||INK}
+  if(o.ls){const w=spacedW(str,s,o.ls);let cx=o.a==='center'?x-w/2:o.a==='right'?x-w:x;X.textAlign='left';for(const ch of str){X.fillText(ch,cx,y);cx+=chW(ch)+o.ls*s}return w}
   X.textAlign=o.a||'left';X.fillText(str,x,y);return X.measureText(str).width;
 }
 const mono=(str,x,y,o={})=>T(String(str).toUpperCase(),x,y,{f:'m',s:16,ls:.06,c:GREY,...o});
@@ -701,7 +735,7 @@ function buildLeaves(){
   MOB=mq.matches;L=MOB?N:N/2;EPS=MOB?.00075:.0015;
   leaves.forEach(l=>['bp','bn','bu','bs','bi'].forEach(b=>gl.deleteBuffer(l.m[b])));leaves.length=0;
   for(let i=0;i<L;i++){const m=mesh((SEG+1)*2,stripIdx);for(let k=0;k<=SEG;k++)for(let j=0;j<2;j++){const v=k*2+j;m.uv[v*2]=k/SEG;m.uv[v*2+1]=j;m.s[v]=k/SEG}
-    upStatic(m);leaves.push({m,i,t:0,from:0,to:0,start:0,dur:900,dir:1,front:MOB?i:i*2,back:MOB?-1:i*2+1});}
+    upStatic(m);leaves.push({m,i,t:0,from:0,to:0,start:0,dur:900,dir:1,bd:1,out:false,front:MOB?i:i*2,back:MOB?-1:i*2+1});}
 }
 buildLeaves();
 const smax=()=>MOB?L-1:L;
@@ -721,8 +755,8 @@ const shadowL=quad(-BW-.09,0,-BH/2-.1,BH/2+.06,-.004,0,.5),shadowR=quad(0,BW+.09
 let openK=0;const GUT=.009,BULGE=.003;
 const openT=()=>(MOB?s>0:s>0&&s<L)?1:0;
 function bendLeaf(lf){
-  const t=lf.t,th=Math.PI*t,c=1.05*Math.sin(Math.PI*t)*lf.dir,ds=BW/SEG,{pos,nor}=lf.m,w=1-Math.sin(Math.PI*t);
-  const zr=t<.5?(L-lf.i)*EPS:(lf.i+1)*EPS;let x=0,z=zr;const X=[],Z=[],A=[];
+  const t=lf.t,th=Math.PI*t,c=1.05*Math.sin(Math.PI*t)*lf.bd,ds=BW/SEG,{pos,nor}=lf.m,w=1-Math.sin(Math.PI*t);
+  const zm=Math.max(0,Math.min(1,(t-.35)/.3)),zr=((L-lf.i)+(2*lf.i+1-L)*zm*zm*(3-2*zm))*EPS;let x=0,z=zr;const X=[],Z=[],A=[];
   for(let k=0;k<=SEG;k++){const u=k/SEG,a=th-c*u*u;
     if(k>0){const am=th-c*((k-.5)/SEG)**2;x+=Math.cos(am)*ds;z+=Math.sin(am)*ds}
     X.push(x);Z.push(z+w*(openK*GUT*(1-u)**2.5+(1-openK)*BULGE*Math.sin(Math.PI*u)));A.push(a)}
@@ -736,15 +770,23 @@ function bendLeaf(lf){
 const pc=document.createElement('canvas'),pctx=pc.getContext('2d');let TW=1024;
 function texSize(){const ph=Math.max(200,cv.clientHeight-20),pw=mq.matches?Math.min(cv.clientWidth-24,ph/BH):Math.min(cv.clientWidth*.47,ph/BH*.98);const dpr=Math.min(devicePixelRatio||1,2);return Math.round(Math.min(mq.matches?900:1280,Math.max(700,pw*dpr*1.35)))}
 const texs=PAGES.map(()=>gl.createTexture());
+/* pages are drawn one at a time, only when needed: need[i] = out of date, ready[i] = has a picture to show */
+const need=PAGES.map(()=>true),ready=PAGES.map(()=>false);let booted=false;
 function paint(i){
-  drawPage(i,pctx,TW);gl.bindTexture(gl.TEXTURE_2D,texs[i]);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);
+  need[i]=false;ready[i]=true;drawPage(i,pctx,TW);gl.bindTexture(gl.TEXTURE_2D,texs[i]);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);
   gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,pc);
   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
   if(isGL2){gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);if(aniso)gl.texParameterf(gl.TEXTURE_2D,aniso.TEXTURE_MAX_ANISOTROPY_EXT,Math.min(8,gl.getParameter(aniso.MAX_TEXTURE_MAX_ANISOTROPY_EXT)))}
   else gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
 }
 PAINT=paint;
-function paintAll(){TW=texSize();pc.width=TW;pc.height=Math.round(TW*BH);for(let i=0;i<N;i++)paint(i);dirty=true}
+const pageTex=i=>i>=0&&ready[i]?texs[i]:paperTex;
+const spreadPages=t=>(MOB?[t]:[2*t-1,2*t]).filter(i=>i>=0&&i<N);
+const invalidate=t=>PAGES.forEach((p,i)=>{if(!t||t(p,i))need[i]=true});
+function sizeTex(){const t=texSize();if(t===TW&&pc.width===TW)return;TW=t;pc.width=TW;pc.height=Math.round(TW*BH);invalidate()}
+/* pages about to be seen are drawn at once, the rest in quiet frames, nearest first */
+function ensure(t){for(const i of spreadPages(t))if(need[i]){paint(i);dirty=true}}
+function paintNext(){let b=-1,bd=1e9;const c=MOB?s:2*s;for(let i=0;i<N;i++)if(need[i]){const d=Math.abs(i-c);if(d<bd){bd=d;b=i}}if(b<0)return false;paint(b);if(spreadPages(s).includes(b))dirty=true;return true}
 const shTex=gl.createTexture();
 (function(){const c=document.createElement('canvas');c.width=512;c.height=256;const x=c.getContext('2d');x.filter='blur(14px)';x.fillStyle='rgba(30,20,10,.55)';
   x.fillRect(36,30,440,196);gl.bindTexture(gl.TEXTURE_2D,shTex);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);
@@ -763,9 +805,9 @@ const stapleTex=canvasTex(4,16,(x,w,h)=>{const g=x.createLinearGradient(0,0,w,0)
 const zSt=(N/4)*.0015+GUT+.0007,staples=[-.27,.27].map(f=>quad(-.0042,.0042,f*BH-.045,f*BH+.045,zSt)),stapleSh=[-.27,.27].map(f=>quad(-.0075,.0075,f*BH-.05,f*BH+.047,zSt-.0003));
 
 /* ---------- drop-in: the issue lands on the desk ---------- */
-const drop={t0:0,on:false,H:.75,D:1000};
-function startDrop(){if(reduce.matches)return;drop.t0=performance.now();drop.on=true;dirty=true}
-function dropState(now){if(!drop.on)return{on:false};let k=(now-drop.t0)/drop.D;if(k>=1){drop.on=false;dirty=true;return{on:false}}
+const drop={t0:0,on:false,H:.75,D:900};
+function startDrop(){if(reduce.matches)return;drop.t0=0;drop.hold=3;drop.on=true;dirty=true}
+function dropState(now){if(!drop.on)return{on:false};/* the first frames warm up the GPU; the clock starts after them */if(drop.hold>0||!drop.t0){drop.hold--;drop.t0=now}let k=(now-drop.t0)/drop.D;if(k>=1){drop.on=false;dirty=true;return{on:false}}
   k=Math.max(0,k);const kf=Math.min(1,k/.58);let z=drop.H*(1-kf*kf),rx=.34*(1-kf)**1.4,rz=-.16*(1-kf)**1.2;
   if(k>.58){const b=(k-.58)/.42;z=b<.55?.05*Math.sin(Math.PI*b/.55):.014*Math.sin(Math.PI*(b-.55)/.45);rx=-.03*Math.sin(Math.PI*Math.min(1,b/.55))*(1-b);rz=0}
   return{on:true,z,rx,rz,sa:Math.max(.12,1-z/drop.H*.88),ss:1+z*.5}}
@@ -788,10 +830,12 @@ function unzoom(){cam.tz=1;cam.tox=0;cam.toy=0;dirty=true}
 let s=0,pi=0,dirty=true;
 const spreadOf=p=>p===0?0:p%2?(p+1)/2:p/2,sOf=p=>MOB?p:spreadOf(p);
 function camTarget(){if(MOB)return BW/2;return s===0?BW/2:s===L?-BW/2:0}
+/* a leaf caught mid-turn eases its curl over to the new direction instead of snapping */
+function aim(lf,dir){lf.dir=dir;if(lf.t<=0||lf.t>=1)lf.bd=dir}
 function setSpread(t,now=performance.now()){
   t=Math.max(0,Math.min(smax(),t));if(t===s){cam.tx=camTarget();dirty=true;return}
-  const fwd=t>s,list=fwd?leaves.slice(s,t):leaves.slice(t,s).reverse();s=t;
-  list.forEach((lf,k)=>{lf.from=lf.t;lf.to=fwd?1:0;lf.dir=fwd?1:-1;lf.dur=reduce.matches?1:Math.max(450,900-list.length*40);lf.start=now+(reduce.matches?0:k*110)});
+  const fwd=t>s,list=fwd?leaves.slice(s,t):leaves.slice(t,s).reverse();s=t;ensure(t);
+  list.forEach((lf,k)=>{lf.from=lf.t;lf.to=fwd?1:0;aim(lf,fwd?1:-1);lf.out=lf.t>0&&lf.t<1;lf.dur=reduce.matches?1:Math.max(450,900-list.length*40);lf.start=now+(reduce.matches?0:k*110)});
   cam.tx=camTarget();dirty=true;
 }
 function goPage(p){unzoom();p=Math.max(0,Math.min(N-1,p));pi=p;setSpread(sOf(p));label()}
@@ -809,15 +853,18 @@ function label(){
 function resize(){const dpr=Math.min(devicePixelRatio||1,2),w=Math.round(cv.clientWidth*dpr),h=Math.round(cv.clientHeight*dpr);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}gl.viewport(0,0,cv.width,cv.height);cam.aspect=cv.clientWidth/Math.max(1,cv.clientHeight);dirty=true}
 function camDist(){const th=Math.tan(FOV/2),wNeed=(MOB?BW:2*BW)*1.06,hNeed=BH*1.1;return Math.max(hNeed/2/th,wNeed/2/(th*cam.aspect))*1.04}
 const gl0=i=>i===0||i===N-1?1:.3;
+let lastDraw=0;
 function draw(now){
   let anim=false;
-  for(const lf of leaves){if(lf.t!==lf.to||now<lf.start){const k=Math.min(1,Math.max(0,(now-lf.start)/lf.dur));const e=k<.5?4*k*k*k:1-(-2*k+2)**3/2;const nt=lf.from+(lf.to-lf.from)*e;if(k>=1)lf.t=lf.to;else lf.t=nt;anim=true;bendLeaf(lf)}}
-  const dx=cam.tx-cam.x;if(Math.abs(dx)>1e-4){cam.x+=dx*(reduce.matches?1:.12);anim=true}else cam.x=cam.tx;
-  for(const k of ['z','ox','oy']){const tk='t'+k,d2=cam[tk]-cam[k];if(Math.abs(d2)>1e-4){cam[k]+=d2*(reduce.matches?1:.18);anim=true}else cam[k]=cam[tk]}
-  par.x+=(par.tx-par.x)*.08;par.y+=(par.ty-par.y)*.08;if(Math.abs(par.tx-par.x)+Math.abs(par.ty-par.y)>1e-4)anim=true;
-  const ot=openT();if(Math.abs(ot-openK)>.001){openK+=(ot-openK)*(reduce.matches?1:.1);if(Math.abs(ot-openK)<.003)openK=ot;anim=true;for(const lf of leaves)if(lf.t===lf.to&&now>=lf.start)bendLeaf(lf)}
+  /* smoothing is per elapsed time, so it feels the same at 60 and 120 Hz */
+  const dt=Math.min(50,Math.max(0,now-lastDraw))/16.667;lastDraw=now;const ez=k=>reduce.matches?1:1-Math.pow(1-k,dt);
+  for(const lf of leaves){if(lf.t!==lf.to||now<lf.start){const k=Math.min(1,Math.max(0,(now-lf.start)/lf.dur));const e=lf.out?1-(1-k)**3:k<.5?4*k*k*k:1-(-2*k+2)**3/2;const nt=lf.from+(lf.to-lf.from)*e;if(k>=1)lf.t=lf.to;else lf.t=nt;lf.bd+=(lf.dir-lf.bd)*ez(.16);anim=true;bendLeaf(lf)}}
+  const dx=cam.tx-cam.x;if(Math.abs(dx)>1e-4){cam.x+=dx*ez(.12);anim=true}else cam.x=cam.tx;
+  for(const k of ['z','ox','oy']){const tk='t'+k,d2=cam[tk]-cam[k];if(Math.abs(d2)>1e-4){cam[k]+=d2*ez(.18);anim=true}else cam[k]=cam[tk]}
+  par.x+=(par.tx-par.x)*ez(.08);par.y+=(par.ty-par.y)*ez(.08);if(Math.abs(par.tx-par.x)+Math.abs(par.ty-par.y)>1e-4)anim=true;
+  const ot=openT();if(Math.abs(ot-openK)>.001){openK+=(ot-openK)*ez(.1);if(Math.abs(ot-openK)<.003)openK=ot;anim=true;for(const lf of leaves)if(lf.t===lf.to&&now>=lf.start)bendLeaf(lf)}
   const dz=dropState(now);if(dz.on)anim=true;
-  if(!anim&&!dirty)return;dirty=false;
+  if(!anim&&!dirty)return false;dirty=false;
   const D=camDist()/cam.z,tl=mq.matches?TILT*.5:TILT,cx=cam.x+cam.ox,cy=.02+cam.oy,eye=[cx+par.x*.32,cy-D*tl+par.y*.16,D],B=look(eye,[cx,cy,0]);cam.eye=eye;cam.basis=B;
   const PV=mul(persp(FOV,cam.aspect,.05,50),B.m),bx=cam.x,MV=dz.on?mul(PV,modelM(bx,dz)):PV,sa=dz.on?dz.sa:1;
   gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.uniformMatrix4fv(U.M,false,dz.on?mul(PV,shadowM(bx,dz)):PV);cam.MVm=MV;
@@ -839,13 +886,14 @@ function draw(now){
   if(lc>0){setBlock(blockL,-BW,0,lc*EPS-EPS*.35,-1);bind(blockL);gl.drawElements(gl.TRIANGLES,blockL.n,gl.UNSIGNED_SHORT,0)}
   gl.enable(gl.CULL_FACE);gl.uniform1f(U.edge,1);
   for(const lf of leaves){bind(lf.m);
-    gl.cullFace(gl.BACK);gl.uniform1f(U.flip,0);gl.uniform1f(U.gloss,gl0(lf.front));gl.bindTexture(gl.TEXTURE_2D,texs[lf.front]);gl.drawElements(gl.TRIANGLES,lf.m.n,gl.UNSIGNED_SHORT,0);
-    gl.cullFace(gl.FRONT);gl.uniform1f(U.flip,1);gl.uniform1f(U.gloss,lf.back<0?.12:gl0(lf.back));gl.bindTexture(gl.TEXTURE_2D,lf.back<0?paperTex:texs[lf.back]);gl.drawElements(gl.TRIANGLES,lf.m.n,gl.UNSIGNED_SHORT,0)}
+    gl.cullFace(gl.BACK);gl.uniform1f(U.flip,0);gl.uniform1f(U.gloss,gl0(lf.front));gl.bindTexture(gl.TEXTURE_2D,pageTex(lf.front));gl.drawElements(gl.TRIANGLES,lf.m.n,gl.UNSIGNED_SHORT,0);
+    gl.cullFace(gl.FRONT);gl.uniform1f(U.flip,1);gl.uniform1f(U.gloss,lf.back<0?.12:gl0(lf.back));gl.bindTexture(gl.TEXTURE_2D,pageTex(lf.back));gl.drawElements(gl.TRIANGLES,lf.m.n,gl.UNSIGNED_SHORT,0)}
   gl.uniform1f(U.edge,0);
   if(!MOB&&s*2===L&&openK>.95&&!busy()){gl.disable(gl.CULL_FACE);gl.uniform1f(U.gloss,.8);gl.uniform1f(U.gloss,0);gl.enable(gl.BLEND);gl.uniform1f(U.alpha,.35);gl.bindTexture(gl.TEXTURE_2D,ctTex);for(const q of stapleSh){bind(q);gl.drawElements(gl.TRIANGLES,q.n,gl.UNSIGNED_SHORT,0)}gl.disable(gl.BLEND);gl.uniform1f(U.alpha,1);gl.uniform1f(U.gloss,.8);gl.bindTexture(gl.TEXTURE_2D,stapleTex);for(const q of staples){bind(q);gl.drawElements(gl.TRIANGLES,q.n,gl.UNSIGNED_SHORT,0)}}
-  gl.uniform1f(U.gloss,0);
+  gl.uniform1f(U.gloss,0);return anim;
 }
-function loop(now){draw(now);requestAnimationFrame(loop)}
+let lastPaint=0;
+function loop(now){const moving=draw(now);if(booted&&!moving&&!drag&&!busy()&&now-lastPaint>40&&paintNext())lastPaint=performance.now();requestAnimationFrame(loop)}
 
 /* ---------- picking ---------- */
 function busy(){const now=performance.now();return drop.on||leaves.some(l=>l.t!==l.to||now<l.start)}
@@ -863,14 +911,13 @@ const zoomed=()=>cam.tz>1.01;
 function worldPerPx(){return 2*Math.tan(FOV/2)*(camDist()/cam.tz)/cv.clientHeight}
 /* drag a page with the cursor or a finger: the leaf follows, then finishes or springs back */
 let drag=null,pend=null;
-function settle(){const now=performance.now();for(const l of leaves)if(l.t!==l.to||now<l.start){l.t=l.from=l.to;l.start=0;bendLeaf(l)}dirty=true}
-function dragLeaf(dir){if(drop.on)return null;settle();if(dir>0)return s<smax()?leaves[s]:null;return s>0?leaves[s-1]:null}
-function dragBegin(dir,src){const lf=dragLeaf(dir);if(!lf)return null;lf.dir=dir;lf.from=lf.to=lf.t;lf.start=0;drag={lf,dir,src,p:0,v:0,lx:0,lt:performance.now()};cv.style.cursor='grabbing';return drag}
+function dragLeaf(dir){if(drop.on)return null;if(dir>0)return s<smax()?leaves[s]:null;return s>0?leaves[s-1]:null}
+function dragBegin(dir,src){const lf=dragLeaf(dir);if(!lf)return null;ensure(s+dir);aim(lf,dir);const b=dir>0?lf.t:1-lf.t;lf.from=lf.to=lf.t;lf.start=0;drag={lf,dir,src,b,p:b,v:0,lx:0,lt:performance.now()};cv.style.cursor='grabbing';return drag}
 function dragMove(d){if(!drag)return;const now=performance.now(),dt=Math.max(1,now-drag.lt);drag.v=drag.v*.6+((d-drag.lx)/dt)*.4;drag.lx=d;drag.lt=now;
-  const p=Math.max(0,Math.min(1,(drag.dir>0?-d:d)/(BW/worldPerPx()*1.5)));drag.p=p;const lf=drag.lf;lf.t=lf.to=lf.from=drag.dir>0?p:1-p;bendLeaf(lf);dirty=true}
+  const p=Math.max(0,Math.min(1,drag.b+(drag.dir>0?-d:d)/(BW/worldPerPx()*1.5)));drag.p=p;const lf=drag.lf;lf.bd+=(lf.dir-lf.bd)*.2;lf.t=lf.to=lf.from=drag.dir>0?p:1-p;bendLeaf(lf);dirty=true}
 function dragEnd(){if(!drag)return;const{lf,dir,p}=drag,v=performance.now()-drag.lt>90?0:drag.v;drag=null;cv.style.cursor='';const fling=(dir>0?-v:v)>.45;
-  if(p>.4||(fling&&p>.04)){step(dir);lf.dur=reduce.matches?1:Math.max(220,700*(1-p));lf.start=performance.now()}
-  else{lf.from=lf.t;lf.to=dir>0?0:1;lf.start=performance.now();lf.dur=reduce.matches?1:Math.max(180,520*p)}dirty=true}
+  if(p>.4||(fling&&p>.04)){step(dir);lf.out=true;lf.dur=reduce.matches?1:Math.max(260,760*(1-p));lf.start=performance.now()}
+  else{lf.out=true;lf.from=lf.t;lf.to=dir>0?0:1;lf.start=performance.now();lf.dur=reduce.matches?1:Math.max(180,520*p)}dirty=true}
 cv.addEventListener('lostpointercapture',()=>{if(drag&&drag.src==='ptr'){x0=null;pend=null;dragEnd()}});
 cv.addEventListener('pointerdown',e=>{if(e.button>0)return;if(drag&&drag.src==='ptr')dragEnd();x0=e.clientX;y0=e.clientY;swiped=false;pend=null;if(zoomed()){panning={x:e.clientX,y:e.clientY,ox:cam.tox,oy:cam.toy};cv.setPointerCapture?.(e.pointerId)}else pend={id:e.pointerId}});
 cv.addEventListener('pointermove',e=>{if(panning){const k=worldPerPx(),lim=BW*.45;cam.tox=Math.max(-lim,Math.min(lim,panning.ox-(e.clientX-panning.x)*k));cam.toy=Math.max(-BH*.42,Math.min(BH*.42,panning.oy+(e.clientY-panning.y)*k));cam.ox=cam.tox;cam.oy=cam.toy;dirty=true;return}
@@ -892,7 +939,7 @@ cv.addEventListener('wheel',e=>{if(e.ctrlKey||zoomed()||document.body.classList.
   else{if(wTrend(Math.abs(dY))){wLock=0;vAcc=0}if(now<wLock){wLock=Math.max(wLock,now+160);return}vAcc+=dY;if(Math.abs(vAcc)>60){step(vAcc>0?1:-1);vAcc=0;wLock=now+650}else wT=setTimeout(()=>{vAcc=0},220)}
 },{passive:false});
 function zoomAt(e){if(zoomed()){unzoom();return}const p=pick(e);if(!p)return;const r=cv.getBoundingClientRect(),k=2*Math.tan(FOV/2)*camDist()/cv.clientHeight;cam.tz=2.1;cam.tox=Math.max(-BW*.45,Math.min(BW*.45,(e.clientX-r.left-r.width/2)*k));cam.toy=Math.max(-BH*.42,Math.min(BH*.42,-(e.clientY-r.top-r.height/2)*k));dirty=true}
-cv.addEventListener('click',e=>{if(swiped){swiped=false;return}if(drop.on)return;if(busy())settle();const p=pick(e);
+cv.addEventListener('click',e=>{if(swiped){swiped=false;return}if(drop.on)return;const p=pick(e);
   if(p&&p.hit&&act(p.hit.act,e,p))return;
   if(mq.matches){const now=performance.now();if(now-lastTap<320){lastTap=0;clearTimeout(cv._t);zoomAt(e);return}lastTap=now;if(zoomed())return;const r=cv.getBoundingClientRect(),right=e.clientX-r.left>r.width/2;clearTimeout(cv._t);cv._t=setTimeout(()=>{if(lastTap===now)step(right?1:-1)},330)}else if(p)step(p.side)});
 cv.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){const r=cv.getBoundingClientRect();par.tx=((e.clientX-r.left)/r.width-.5)*(reduce.matches?0:1);par.ty=((e.clientY-r.top)/r.height-.5)*(reduce.matches?0:-1);if(drag){cv.style.cursor='grabbing';return}const p=pick(e);cv.style.cursor=p?(p.hit?'pointer':'grab'):'default'}});
@@ -969,24 +1016,34 @@ addEventListener('hashchange',()=>{const id=location.hash.slice(1);if(id in ids)
  });
 }
 /* ---------- start ---------- */
-new ResizeObserver(resize).observe(cv);resize();
-mq.addEventListener('change',()=>{drag=null;buildLeaves();pi=Math.min(pi,N-1);s=sOf(pi);openK=openT();leaves.forEach(l=>{l.t=l.to=l.from=l.i<s?1:0;bendLeaf(l)});cam.tx=cam.x=camTarget();label();dirty=true});
-paintAll();
-/* Keep the book hidden until the cover's fonts and images are in, so it never shows a half-drawn cover first (max 3s) */
-const loadIm=src=>new Promise(r=>{const im=new Image();im.onload=()=>r(im);im.onerror=()=>r(null);im.src=src});
-const fontsReady=document.fonts?Promise.all(['400 40px Yellowtail','400 40px "Abril Fatface"','700 40px Oswald','600 40px Oswald','400 20px "EB Garamond"','500 20px "EB Garamond"','italic 400 20px "EB Garamond"','400 20px "Courier Prime"'].map(f=>document.fonts.load(f).catch(()=>{}))):Promise.resolve();
-const coverImgs=Promise.all([ME.photo&&loadIm(ME.photo).then(im=>{if(im)ME.photoEl=im}),ME.cover&&loadIm(ME.cover).then(im=>{if(im)ME.coverEl=im})]);
-const coverReady=Promise.all([fontsReady,coverImgs]),sleepMs=ms=>new Promise(r=>setTimeout(r,ms));
-/* 1 fonts in (8s safety cap) -> desk and the "Any solution?" card appear; 2 about a second later the issue drops onto it */
-Promise.race([fontsReady,sleepMs(8000)]).then(()=>{document.body.classList.remove('booting');paintAll();return Promise.all([Promise.race([coverImgs,sleepMs(3000)]),sleepMs(reduce.matches?300:1100)])})
-.then(()=>{paintAll();startDrop();if(!document.activeElement||document.activeElement===document.body)cv.focus({preventScroll:true});requestAnimationFrame(()=>document.getElementById('stage').classList.remove('loading'))});
-coverReady.then(paintAll);
-{const L2=[...P.filter(p=>p.img).map(p=>[p,p.img,'imgEl']),].map(([o,src,key])=>new Promise(r=>{const im=new Image();im.onload=()=>{o[key]=im;r()};im.onerror=()=>r();im.src=src}));const L4=P.filter(p=>p.logo).map(p=>new Promise(r=>{const im=new Image();im.onload=()=>{p.logoEl=im;r()};im.onerror=()=>r();im.src=p.logo}));L2.push(...L4);const L3=P.filter(p=>p.apps).map(p=>Promise.all(p.apps.map(src=>new Promise(r=>{const im=new Image();im.onload=()=>r(im);im.onerror=()=>r(null);im.src=src}))).then(a=>{p.appEls=a.filter(Boolean)}));if(L2.length||L3.length)Promise.all([...L2,...L3]).then(paintAll)}
+new ResizeObserver(()=>{resize();draw(performance.now())}).observe(cv);resize();
+mq.addEventListener('change',()=>{drag=null;buildLeaves();sizeTex();pi=Math.min(pi,N-1);s=sOf(pi);openK=openT();leaves.forEach(l=>{l.t=l.to=l.from=l.i<s?1:0;bendLeaf(l)});cam.tx=cam.x=camTarget();ensure(s);label();dirty=true});
+sizeTex();
 {const id=location.hash.slice(1),p0=id in ids?ids[id]:0;pi=p0;s=sOf(p0);openK=openT();leaves.forEach(l=>{l.t=l.to=l.from=l.i<s?1:0;bendLeaf(l)});cam.x=cam.tx=camTarget();label()}
+/* Keep the book hidden until its first page has fonts and pictures, so it never shows a half-drawn cover */
+const loadIm=src=>new Promise(r=>{const im=new Image();im.onload=()=>im.decode?im.decode().then(()=>r(im),()=>r(im)):r(im);im.onerror=()=>r(null);im.src=src});
+const sleepMs=ms=>new Promise(r=>setTimeout(r,ms)),fc=document.getElementById('fontcss');
+const cssReady=!fc||fc.dataset.ok?Promise.resolve():new Promise(r=>{fc.addEventListener('load',()=>r());fc.addEventListener('error',()=>r())});
+const fontsReady=document.fonts?cssReady.then(()=>Promise.all(['400 40px Yellowtail','400 40px "Abril Fatface"','700 40px Oswald','600 40px Oswald','400 40px Oswald','400 20px "EB Garamond"','500 20px "EB Garamond"','italic 400 20px "EB Garamond"','400 20px "Courier Prime"'].map(f=>document.fonts.load(f).catch(()=>{})))):Promise.resolve();
+/* each picture marks only the pages that print it as out of date */
+const isP=(p,off)=>{const k=SH(P.indexOf(p))+off;return(_,i)=>i===k};
+const coverImg=ME.cover?loadIm(ME.cover).then(im=>{if(im){ME.coverEl=im;need[0]=true}}):Promise.resolve();
+let rest=null;
+function loadRest(){return rest||(rest=Promise.all([
+  ME.photo&&loadIm(ME.photo).then(im=>{if(im){ME.photoEl=im;invalidate((_,i)=>i===1||(i===0&&!ME.coverEl))}}),
+  ...P.flatMap(p=>[
+    p.img&&loadIm(p.img).then(im=>{if(im){p.imgEl=im;invalidate(isP(p,0))}}),
+    p.logo&&loadIm(p.logo).then(im=>{if(im){p.logoEl=im;invalidate(isP(p,1))}}),
+    p.apps&&Promise.all(p.apps.map(loadIm)).then(a=>{p.appEls=a.filter(Boolean);invalidate(isP(p,0))})])]))}
+/* the cover downloads first; a link straight to a page needs that page's pictures instead */
+const firstImgs=s===0?coverImg:Promise.all([coverImg,loadRest()]);coverImg.then(loadRest);
+/* 1 fonts in (3s cap, late ones repaint) -> notes and the "Any solution?" card appear; 2 a beat later the issue drops onto them */
+let fontsIn=false;fontsReady.then(()=>{fontsIn=true;CWID.clear()});
+Promise.race([fontsReady,sleepMs(3000)]).then(()=>{document.body.classList.remove('booting');if(!fontsIn)fontsReady.then(()=>invalidate());booted=true;return Promise.all([Promise.race([firstImgs,sleepMs(3000)]),sleepMs(reduce.matches?100:700)])})
+.then(()=>{ensure(s);dirty=true;requestAnimationFrame(()=>requestAnimationFrame(()=>{startDrop();if(!document.activeElement||document.activeElement===document.body)cv.focus({preventScroll:true});document.getElementById('stage').classList.remove('loading')}))});
 requestAnimationFrame(loop);
 {const hn=document.getElementById('hint1');hn.textContent=mq.matches?'Swipe or tap the edges to turn, double-tap to zoom':'Drag a page, swipe with two fingers, or use the arrow keys';let seen=false;try{seen=localStorage.getItem('kp-hint')==='1';localStorage.setItem('kp-hint','1')}catch(_){}if(seen)hn.remove();else{setTimeout(()=>hn.style.opacity='0',3200);setTimeout(()=>hn.remove(),4200)}}
-if(document.fonts)document.fonts.ready.then(paintAll);
-let rT;addEventListener('resize',()=>{clearTimeout(rT);rT=setTimeout(()=>{const t=texSize();if(Math.abs(t-TW)>200)paintAll()},400)});
+let rT;addEventListener('resize',()=>{clearTimeout(rT);rT=setTimeout(()=>{if(Math.abs(texSize()-TW)>200)sizeTex()},400)});
 cv.addEventListener('webglcontextlost',e=>{e.preventDefault();toast('3D view paused. Reload the page to continue.')});
 }
 
